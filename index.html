@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DuetCrafter: Agentic Hybrid 3D Modeling with Geometric Tools for High-Fidelity Mesh Generation</title>
+  <meta name="description" content="DuetCrafter combines native 3D generation, procedural modeling, and geometry-aware assembly to create high-fidelity, part-structured 3D assets from a reference image.">
+  <meta name="theme-color" content="#171717">
+  <meta property="og:title" content="DuetCrafter: Agentic Hybrid 3D Modeling">
+  <meta property="og:description" content="Native 3D generation meets procedural modeling and geometry-aware assembly.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/carousel-assembly-teaser-poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg?v=4" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/index.css?v=8">
+  <script src="static/js/index.js" defer></script>
+  <script src="static/js/results-gallery.js" defer></script>
+  <script src="static/js/editing-viewer.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#abstract">Skip to content</a>
+  <nav class="side-nav" aria-label="Page navigation">
+    <a class="nav-home" href="#top" aria-label="Back to top"><img class="nav-logo" src="assets/images/duetcrafter-mark.svg?v=4" width="28" height="28" alt=""></a>
+    <a href="#abstract">Intro</a>
+    <a href="#results">Results</a>
+    <a href="#comparisons">Comparisons</a>
+    <a href="#method">Method</a>
+  </nav>
+
+  <main>
+    <header class="hero" id="top">
+      <div class="page-wrap hero-inner">
+        <p class="project-badge">Hybrid agentic 3D modeling</p>
+        <h1><span class="brand"><img class="brand-mark" src="assets/images/duetcrafter-mark.svg?v=4" width="96" height="96" alt=""><span class="brand-wordmark">Duet<span>Crafter</span></span></span><span class="title-line">Agentic Hybrid 3D Modeling with Geometric Tools</span><span class="title-line title-last">for High-Fidelity Mesh Generation</span></h1>
+        <div class="authors" aria-label="Authors">
+          <span><a href="https://liuliujerry.github.io/" target="_blank" rel="noopener">Jiarui Liu</a><sup>1,2</sup></span>
+          <span><a href="https://weiyuli.xyz/" target="_blank" rel="noopener">Weiyu Li</a><sup>1,2</sup></span>
+          <span>Xiao Chen<sup>2</sup></span>
+          <span>Zihao Zhang<sup>2</sup></span>
+          <span>Jiazheng Liu<sup>3</sup></span>
+          <span><a href="https://pingtan.people.ust.hk/index.html" target="_blank" rel="noopener">Ping Tan</a><sup>1,†</sup></span>
+        </div>
+        <div class="affiliations"><span><sup>1</sup>The Hong Kong University of Science and Technology</span><span><sup>2</sup>LightIllusion</span><span><sup>3</sup>Beihang University</span></div>
+        <p class="author-notes">† Corresponding author.</p>
+        <div class="resource-links" aria-label="Project resources">
+          <a class="button" href="assets/papers/Duetcrafter_arxiv_camera_ready.pdf?v=3" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z M14 2v6h6 M8 13h8 M8 17h6"/></svg>Paper</a>
+          <a class="button" href="https://github.com/LiuLiuJerry/DuetCrafter" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18"/></svg>Code</a>
+          <a class="button" href="assets/papers/duetcrafter-supplementary.pdf?v=3" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4Z M8 8h8 M8 12h8 M8 16h4"/></svg>Supplementary</a>
+          <a class="button" href="https://youtu.be/HslldzJWxtU" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg>Video</a>
+        </div>
+        <figure class="hero-teaser" id="teaser">
+          <div class="teaser-stage">
+            <video id="carousel-teaser" muted loop playsinline preload="auto" poster="assets/images/carousel-assembly-teaser-poster.jpg" aria-label="Carousel assembled one component at a time, with ten copied poles and two sets of five copied horses">
+              <source src="assets/videos/carousel-assembly-teaser.mp4" type="video/mp4">
+              Your browser does not support embedded video. <a href="assets/videos/carousel-assembly-teaser.mp4">Watch the carousel teaser.</a>
+            </video>
+            <div class="teaser-reference"><img src="assets/images/carousel-reference.webp" width="600" height="450" alt="Reference image of a colorful ornate carousel"><span>Reference image</span></div>
+          </div>
+          <figcaption><span>Solid surfaces: Neural Modeling · Wireframes: Procedural Modeling</span><div class="teaser-caption-actions"><button class="teaser-toggle" type="button" aria-controls="carousel-teaser">Play animation</button></div></figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <section class="section" id="abstract" aria-labelledby="abstract-title">
+      <div class="page-wrap">
+        <div class="section-head"><p class="eyebrow">Intro</p><h2 id="abstract-title">Two ways to create.<br>One coherent 3D asset.</h2></div>
+        <div class="intro-copy">
+          <p><strong>DuetCrafter</strong> turns a single image into a detailed, part-structured 3D asset.</p>
+          <p>An agent combines <span class="intro-neural">neural modeling</span> for intricate surfaces with <span class="intro-procedural">procedural modeling</span> for regular structures.</p>
+          <p>Geometry-aware tools fit the parts together, ready for editing and animation.</p>
+        </div>
+        <div class="intro-benefits" role="list" aria-label="DuetCrafter advantages">
+          <article class="intro-benefit" role="listitem">
+            <div class="intro-illustration"><img src="assets/images/intro-hybrid.svg?v=4" width="320" height="160" alt="An organic neural surface and a precise procedural wireframe structure"><span>Neural + Procedural</span></div>
+            <h3>Detail meets precision</h3><p>Generate intricate free-form parts. Build regular structures with code.</p>
+          </article>
+          <article class="intro-benefit" role="listitem">
+            <div class="intro-illustration"><img src="assets/images/intro-assembly.svg?v=4" width="320" height="160" alt="Complementary parts aligned along shared contact points"><span>Align · Deform · Assemble</span></div>
+            <h3>Parts that fit together</h3><p>Align contacts and refine surfaces with geometry-aware assembly tools.</p>
+          </article>
+          <article class="intro-benefit" role="listitem">
+            <div class="intro-illustration"><img src="assets/images/intro-structure.svg?v=4" width="320" height="160" alt="A selectable part graph alongside an articulated character"><span>Edit + Animate</span></div>
+            <h3>Structure you can use</h3><p>Keep explicit parts and their relationships for local edits and rigging.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="results" aria-labelledby="results-title">
+      <div class="page-wrap">
+        <div class="section-head"><p class="eyebrow">Results</p><h2 id="results-title">Intricate geometry.<br>Explicit part structure.</h2><p>From a single reference image to detailed, assembled 3D assets.<br class="desktop-break"> Procedural components and generated meshes work together, part by part.</p></div>
+        <div class="results-gallery" role="region" aria-label="More results: part and textured render videos">
+          <div class="gallery-toolbar"><p>Drag the divider to compare part and textured renders.</p><button type="button" class="rotation-toggle">Pause rotation</button></div>
+          <div class="gallery-shell">
+            <button class="gallery-nav gallery-prev" type="button" aria-label="Previous row of results" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4 5 12l11 8Z"/></svg></button>
+            <div class="gallery-viewport">
+              <div class="gallery-track">
+              <article class="render-card" aria-label="Warrior with wolves" data-case="charactor_9_variant">
+                <div class="render-compare" role="slider" tabindex="0" aria-label="Warrior with wolves: part render coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% part render, 50% textured render" style="--split: 50%">
+                  <video class="render-source" data-src="assets/videos/gallery/warrior-wolves.mp4?v=2" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+                  <canvas width="480" height="480" aria-hidden="true" style="background-image: url('assets/images/gallery/warrior-wolves.jpg?v=2')"></canvas>
+                  <figure class="render-reference"><img src="assets/images/references/warrior-wolves.webp" alt="Reference image for Warrior with wolves" width="256" height="256" loading="lazy" decoding="async"><figcaption>Reference</figcaption></figure>
+                  <span class="render-label render-label-part">Part render</span><span class="render-label render-label-texture">Textured render</span>
+                  <span class="render-divider" aria-hidden="true"><span class="render-handle"><i></i><i></i></span></span>
+                </div>
+                <h3>Warrior with wolves</h3>
+              </article>
+              <article class="render-card" aria-label="Armored horse" data-case="horse_variant">
+                <div class="render-compare" role="slider" tabindex="0" aria-label="Armored horse: part render coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% part render, 50% textured render" style="--split: 50%">
+                  <video class="render-source" data-src="assets/videos/gallery/armored-horse.mp4?v=2" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+                  <canvas width="480" height="480" aria-hidden="true" style="background-image: url('assets/images/gallery/armored-horse.jpg?v=2')"></canvas>
+                  <figure class="render-reference"><img src="assets/images/references/armored-horse.webp" alt="Reference image for Armored horse" width="256" height="256" loading="lazy" decoding="async"><figcaption>Reference</figcaption></figure>
+                  <span class="render-label render-label-part">Part render</span><span class="render-label render-label-texture">Textured render</span>
+                  <span class="render-divider" aria-hidden="true"><span class="render-handle"><i></i><i></i></span></span>
+                </div>
+                <h3>Armored horse</h3>
+              </article>
+              <article class="render-card" aria-label="Ornate elephant" data-case="charactor_4_variant">
+                <div class="render-compare" role="slider" tabindex="0" aria-label="Ornate elephant: part render coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% part render, 50% textured render" style="--split: 50%">
+                  <video class="render-source" data-src="assets/videos/gallery/elephant.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+                  <canvas width="480" height="480" aria-hidden="true" style="background-image: url('assets/images/gallery/elephant.jpg')"></canvas>
+                  <figure class="render-reference"><img src="assets/images/references/elephant.webp" alt="Reference image for Ornate elephant" width="256" height="256" loading="lazy" decoding="async"><figcaption>Reference</figcaption></figure>
+                  <span class="render-label render-label-part">Part render</span><span class="render-label render-label-texture">Textured render</span>
+                  <span class="render-divider" aria-hidden="true"><span class="render-handle"><i></i><i></i></span></span>
+                </div>
+                <h3>Ornate elephant</h3>
+              </article>
+              <article class="render-card" aria-label="Ornate character" data-case="jinchai_variant">
+                <div class="render-compare" role="slider" tabindex="0" aria-label="Ornate character: part render coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% part render, 50% textured render" style="--split: 50%">
+                  <video class="render-source" data-src="assets/videos/gallery/ornate-character.mp4?v=2" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+                  <canvas width="480" height="480" aria-hidden="true" style="background-image: url('assets/images/gallery/ornate-character.jpg?v=2')"></canvas>
+                  <figure class="render-reference"><img src="assets/images/references/ornate-character.webp" alt="Reference image for Ornate character" width="256" height="256" loading="lazy" decoding="async"><figcaption>Reference</figcaption></figure>
+                  <span class="render-label render-label-part">Part render</span><span class="render-label render-label-texture">Textured render</span>
+                  <span class="render-divider" aria-hidden="true"><span class="render-handle"><i></i><i></i></span></span>
+                </div>
+                <h3>Ornate character</h3>
+              </article>
+              <article class="render-card" aria-label="Winged character" data-case="charactor_2_variant">
+                <div class="render-compare" role="slider" tabindex="0" aria-label="Winged character: part render coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% part render, 50% textured render" style="--split: 50%">
+                  <video class="render-source" data-src="assets/videos/gallery/winged-character.mp4?v=2" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+                  <canvas width="480" height="480" aria-hidden="true" style="background-image: url('assets/images/gallery/winged-character.jpg?v=2')"></canvas>
+                  <figure class="render-reference"><img src="assets/images/references/winged-character.webp" alt="Reference image for Winged character" width="256" height="256" loading="lazy" decoding="async"><figcaption>Reference</figcaption></figure>
+                  <span class="render-label render-label-part">Part render</span><span class="render-label render-label-texture">Textured render</span>
+                  <span class="render-divider" aria-hidden="true"><span class="render-handle"><i></i><i></i></span></span>
+                </div>
+                <h3>Winged character</h3>
+              </article>
+              <article class="render-card" aria-label="Opera character" data-case="jingju_variant_v4">
+                <div class="render-compare" role="slider" tabindex="0" aria-label="Opera character: part render coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% part render, 50% textured render" style="--split: 50%">
+                  <video class="render-source" data-src="assets/videos/gallery/opera-character.mp4?v=3" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+                  <canvas width="480" height="480" aria-hidden="true" style="background-image: url('assets/images/gallery/opera-character.jpg?v=3')"></canvas>
+                  <figure class="render-reference"><img src="assets/images/references/opera-character.webp" alt="Reference image for Opera character" width="256" height="256" loading="lazy" decoding="async"><figcaption>Reference</figcaption></figure>
+                  <span class="render-label render-label-part">Part render</span><span class="render-label render-label-texture">Textured render</span>
+                  <span class="render-divider" aria-hidden="true"><span class="render-handle"><i></i><i></i></span></span>
+                </div>
+                <h3>Opera character</h3>
+              </article>
+              <article class="render-card" aria-label="Ornate bust" data-case="charactor_10_variant_v2">
+                <div class="render-compare" role="slider" tabindex="0" aria-label="Ornate bust: part render coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% part render, 50% textured render" style="--split: 50%">
+                  <video class="render-source" data-src="assets/videos/gallery/ornate-bust.mp4?v=3" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+                  <canvas width="480" height="480" aria-hidden="true" style="background-image: url('assets/images/gallery/ornate-bust.jpg?v=3')"></canvas>
+                  <figure class="render-reference"><img src="assets/images/references/ornate-bust.webp" alt="Reference image for Ornate bust" width="256" height="256" loading="lazy" decoding="async"><figcaption>Reference</figcaption></figure>
+                  <span class="render-label render-label-part">Part render</span><span class="render-label render-label-texture">Textured render</span>
+                  <span class="render-divider" aria-hidden="true"><span class="render-handle"><i></i><i></i></span></span>
+                </div>
+                <h3>Ornate bust</h3>
+              </article>
+              <article class="render-card" aria-label="Carousel" data-case="carousel_variant">
+                <div class="render-compare" role="slider" tabindex="0" aria-label="Carousel: part render coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% part render, 50% textured render" style="--split: 50%">
+                  <video class="render-source" data-src="assets/videos/gallery/carousel.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+                  <canvas width="480" height="480" aria-hidden="true" style="background-image: url('assets/images/gallery/carousel.jpg')"></canvas>
+                  <figure class="render-reference"><img src="assets/images/references/carousel.webp" alt="Reference image for Carousel" width="256" height="256" loading="lazy" decoding="async"><figcaption>Reference</figcaption></figure>
+                  <span class="render-label render-label-part">Part render</span><span class="render-label render-label-texture">Textured render</span>
+                  <span class="render-divider" aria-hidden="true"><span class="render-handle"><i></i><i></i></span></span>
+                </div>
+                <h3>Carousel</h3>
+              </article>
+              <article class="render-card" aria-label="Pumpkin character" data-case="charactor_1_variant">
+                <div class="render-compare" role="slider" tabindex="0" aria-label="Pumpkin character: part render coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% part render, 50% textured render" style="--split: 50%">
+                  <video class="render-source" data-src="assets/videos/gallery/pumpkin-character.mp4?v=2" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+                  <canvas width="480" height="480" aria-hidden="true" style="background-image: url('assets/images/gallery/pumpkin-character.jpg?v=2')"></canvas>
+                  <figure class="render-reference"><img src="assets/images/references/pumpkin-character.webp" alt="Reference image for Pumpkin character" width="256" height="256" loading="lazy" decoding="async"><figcaption>Reference</figcaption></figure>
+                  <span class="render-label render-label-part">Part render</span><span class="render-label render-label-texture">Textured render</span>
+                  <span class="render-divider" aria-hidden="true"><span class="render-handle"><i></i><i></i></span></span>
+                </div>
+                <h3>Pumpkin character</h3>
+              </article>
+              <article class="render-card" aria-label="Castle" data-case="castle">
+                <div class="render-compare" role="slider" tabindex="0" aria-label="Castle: part render coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% part render, 50% textured render" style="--split: 50%">
+                  <video class="render-source" data-src="assets/videos/gallery/castle.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+                  <canvas width="480" height="480" aria-hidden="true" style="background-image: url('assets/images/gallery/castle.jpg')"></canvas>
+                  <figure class="render-reference"><img src="assets/images/references/castle.webp" alt="Reference image for Castle" width="256" height="256" loading="lazy" decoding="async"><figcaption>Reference</figcaption></figure>
+                  <span class="render-label render-label-part">Part render</span><span class="render-label render-label-texture">Textured render</span>
+                  <span class="render-divider" aria-hidden="true"><span class="render-handle"><i></i><i></i></span></span>
+                </div>
+                <h3>Castle</h3>
+              </article>
+              <article class="render-card" aria-label="Train" data-case="train">
+                <div class="render-compare" role="slider" tabindex="0" aria-label="Train: part render coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% part render, 50% textured render" style="--split: 50%">
+                  <video class="render-source" data-src="assets/videos/gallery/train.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+                  <canvas width="480" height="480" aria-hidden="true" style="background-image: url('assets/images/gallery/train.jpg')"></canvas>
+                  <figure class="render-reference"><img src="assets/images/references/train.webp" alt="Reference image for Train" width="256" height="256" loading="lazy" decoding="async"><figcaption>Reference</figcaption></figure>
+                  <span class="render-label render-label-part">Part render</span><span class="render-label render-label-texture">Textured render</span>
+                  <span class="render-divider" aria-hidden="true"><span class="render-handle"><i></i><i></i></span></span>
+                </div>
+                <h3>Train</h3>
+              </article>
+              <article class="render-card" aria-label="Dragon pillar" data-case="dragon">
+                <div class="render-compare" role="slider" tabindex="0" aria-label="Dragon pillar: part render coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% part render, 50% textured render" style="--split: 50%">
+                  <video class="render-source" data-src="assets/videos/gallery/dragon.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+                  <canvas width="480" height="480" aria-hidden="true" style="background-image: url('assets/images/gallery/dragon.jpg')"></canvas>
+                  <figure class="render-reference"><img src="assets/images/references/dragon.webp" alt="Reference image for Dragon pillar" width="256" height="256" loading="lazy" decoding="async"><figcaption>Reference</figcaption></figure>
+                  <span class="render-label render-label-part">Part render</span><span class="render-label render-label-texture">Textured render</span>
+                  <span class="render-divider" aria-hidden="true"><span class="render-handle"><i></i><i></i></span></span>
+                </div>
+                <h3>Dragon pillar</h3>
+              </article>
+              <article class="render-card" aria-label="Desk" data-case="desk_variant">
+                <div class="render-compare" role="slider" tabindex="0" aria-label="Desk: part render coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% part render, 50% textured render" style="--split: 50%">
+                  <video class="render-source" data-src="assets/videos/gallery/desk.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+                  <canvas width="480" height="480" aria-hidden="true" style="background-image: url('assets/images/gallery/desk.jpg')"></canvas>
+                  <figure class="render-reference"><img src="assets/images/references/desk.webp" alt="Reference image for Desk" width="256" height="256" loading="lazy" decoding="async"><figcaption>Reference</figcaption></figure>
+                  <span class="render-label render-label-part">Part render</span><span class="render-label render-label-texture">Textured render</span>
+                  <span class="render-divider" aria-hidden="true"><span class="render-handle"><i></i><i></i></span></span>
+                </div>
+                <h3>Desk</h3>
+              </article>
+              <article class="render-card" aria-label="Market cart" data-case="fruit">
+                <div class="render-compare" role="slider" tabindex="0" aria-label="Market cart: part render coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% part render, 50% textured render" style="--split: 50%">
+                  <video class="render-source" data-src="assets/videos/gallery/market-cart.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+                  <canvas width="480" height="480" aria-hidden="true" style="background-image: url('assets/images/gallery/market-cart.jpg')"></canvas>
+                  <figure class="render-reference"><img src="assets/images/references/market-cart.webp" alt="Reference image for Market cart" width="256" height="256" loading="lazy" decoding="async"><figcaption>Reference</figcaption></figure>
+                  <span class="render-label render-label-part">Part render</span><span class="render-label render-label-texture">Textured render</span>
+                  <span class="render-divider" aria-hidden="true"><span class="render-handle"><i></i><i></i></span></span>
+                </div>
+                <h3>Market cart</h3>
+              </article>
+              <article class="render-card" aria-label="Gramophone" data-case="phonograph">
+                <div class="render-compare" role="slider" tabindex="0" aria-label="Gramophone: part render coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% part render, 50% textured render" style="--split: 50%">
+                  <video class="render-source" data-src="assets/videos/gallery/gramophone.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+                  <canvas width="480" height="480" aria-hidden="true" style="background-image: url('assets/images/gallery/gramophone.jpg')"></canvas>
+                  <figure class="render-reference"><img src="assets/images/references/gramophone.webp" alt="Reference image for Gramophone" width="256" height="256" loading="lazy" decoding="async"><figcaption>Reference</figcaption></figure>
+                  <span class="render-label render-label-part">Part render</span><span class="render-label render-label-texture">Textured render</span>
+                  <span class="render-divider" aria-hidden="true"><span class="render-handle"><i></i><i></i></span></span>
+                </div>
+                <h3>Gramophone</h3>
+              </article>
+              <article class="render-card" aria-label="Incense burner" data-case="xianglu">
+                <div class="render-compare" role="slider" tabindex="0" aria-label="Incense burner: part render coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% part render, 50% textured render" style="--split: 50%">
+                  <video class="render-source" data-src="assets/videos/gallery/incense-burner.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+                  <canvas width="480" height="480" aria-hidden="true" style="background-image: url('assets/images/gallery/incense-burner.jpg')"></canvas>
+                  <figure class="render-reference"><img src="assets/images/references/incense-burner.webp" alt="Reference image for Incense burner" width="256" height="256" loading="lazy" decoding="async"><figcaption>Reference</figcaption></figure>
+                  <span class="render-label render-label-part">Part render</span><span class="render-label render-label-texture">Textured render</span>
+                  <span class="render-divider" aria-hidden="true"><span class="render-handle"><i></i><i></i></span></span>
+                </div>
+                <h3>Incense burner</h3>
+              </article>
+              </div>
+            </div>
+            <button class="gallery-nav gallery-next" type="button" aria-label="Next row of results"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 11 8-11 8Z"/></svg></button>
+          </div>
+          <p class="gallery-position" role="status" aria-live="polite">Showing 1–2 of 16</p>
+        </div>
+        <div id="editing" class="editing-showcase">
+          <div class="subsection-head"><h3>Edit a part. Keep building.</h3><p>Explore two successive edits as textured 3D meshes.<br class="desktop-break"> Drag either model to compare the result from any angle.</p></div>
+          <div class="tabs editing-tabs" role="tablist" aria-label="Part-level editing examples">
+            <button type="button" id="tab-jacket" role="tab" aria-controls="panel-jacket" aria-selected="true" tabindex="0">Short jacket</button>
+            <button type="button" id="tab-hat" role="tab" aria-controls="panel-hat" aria-selected="false" tabindex="-1">Pointed hat</button>
+          </div>
+          <div class="editing-panel" id="panel-jacket" role="tabpanel" aria-labelledby="tab-jacket" tabindex="0">
+            <p class="edit-instruction">“Replace the long coat with a waist-length jacket.”</p>
+            <div class="mesh-grid">
+              <figure class="mesh-card">
+                <figcaption>Original</figcaption>
+                <div class="model-frame">
+                  <model-viewer data-src="assets/models/original.glb" alt="Original textured pumpkin character with a long coat and a bent hat with a hanging lantern" camera-controls touch-action="pan-y" loading="lazy" camera-orbit="0deg 80deg 105%" min-camera-orbit="auto 15deg 45%" max-camera-orbit="auto 165deg 250%" shadow-intensity="1" shadow-softness="1" exposure="1" interaction-prompt="none">
+                    <div class="model-progress" slot="progress-bar" role="status">Loading textured mesh…</div>
+                  </model-viewer>
+                  <p class="model-error" hidden>Couldn’t load the 3D model. <a href="assets/videos/part-editing.mp4">Watch the editing video</a>.</p>
+                </div>
+              </figure>
+              <figure class="mesh-card">
+                <figcaption>Edited result <span>Short jacket</span></figcaption>
+                <div class="model-frame">
+                  <model-viewer data-src="assets/models/short-jacket.glb" alt="Edited textured pumpkin character wearing a waist-length black jacket, with the other character parts preserved" camera-controls touch-action="pan-y" loading="lazy" camera-orbit="0deg 80deg 105%" min-camera-orbit="auto 15deg 45%" max-camera-orbit="auto 165deg 250%" shadow-intensity="1" shadow-softness="1" exposure="1" interaction-prompt="none">
+                    <div class="model-progress" slot="progress-bar" role="status">Loading textured mesh…</div>
+                  </model-viewer>
+                  <p class="model-error" hidden>Couldn’t load the 3D model. <a href="assets/videos/part-editing.mp4">Watch the editing video</a>.</p>
+                </div>
+              </figure>
+            </div>
+            <div class="viewer-toolbar"><p>Drag to rotate · Scroll or pinch to zoom</p><button type="button" class="reset-view">Reset view</button></div>
+          </div>
+          <div class="editing-panel" id="panel-hat" role="tabpanel" aria-labelledby="tab-hat" tabindex="0" hidden>
+            <p class="edit-instruction">“Make the hat pointed and remove its lantern.”</p>
+            <div class="mesh-grid">
+              <figure class="mesh-card">
+                <figcaption>Previous result <span>Short jacket</span></figcaption>
+                <div class="model-frame">
+                  <model-viewer data-src="assets/models/short-jacket.glb" alt="Textured pumpkin character after the first edit, with a short jacket and the original bent hat" camera-controls touch-action="pan-y" loading="lazy" camera-orbit="0deg 80deg 105%" min-camera-orbit="auto 15deg 45%" max-camera-orbit="auto 165deg 250%" shadow-intensity="1" shadow-softness="1" exposure="1" interaction-prompt="none">
+                    <div class="model-progress" slot="progress-bar" role="status">Loading textured mesh…</div>
+                  </model-viewer>
+                  <p class="model-error" hidden>Couldn’t load the 3D model. <a href="assets/videos/part-editing.mp4">Watch the editing video</a>.</p>
+                </div>
+              </figure>
+              <figure class="mesh-card">
+                <figcaption>Edited result <span>Pointed hat</span></figcaption>
+                <div class="model-frame">
+                  <model-viewer data-src="assets/models/pointed-hat.glb" alt="Edited textured pumpkin character with a pointed wizard hat and no hat lantern; the short jacket and staff lantern remain" camera-controls touch-action="pan-y" loading="lazy" camera-orbit="0deg 80deg 105%" min-camera-orbit="auto 15deg 45%" max-camera-orbit="auto 165deg 250%" shadow-intensity="1" shadow-softness="1" exposure="1" interaction-prompt="none">
+                    <div class="model-progress" slot="progress-bar" role="status">Loading textured mesh…</div>
+                  </model-viewer>
+                  <p class="model-error" hidden>Couldn’t load the 3D model. <a href="assets/videos/part-editing.mp4">Watch the editing video</a>.</p>
+                </div>
+              </figure>
+            </div>
+            <div class="viewer-toolbar"><p>Drag to rotate · Scroll or pinch to zoom</p><button type="button" class="reset-view">Reset view</button></div>
+            <p class="editing-note">The second edit keeps the short jacket from the first edit.</p>
+          </div>
+          <noscript><p>Enable JavaScript to explore the textured models, or <a href="assets/videos/part-editing.mp4">watch the editing video</a>.</p></noscript>
+        </div>
+        <div id="rigging" class="rigging-showcase">
+          <div class="subsection-head"><h3>Rigging</h3><p>Part-aware characters in motion.<br class="desktop-break"> Explore the same walking animation from any angle.</p></div>
+          <div class="rigging-grid">
+            <figure class="mesh-card"><figcaption>Pumpkin character</figcaption><div class="model-frame">
+              <model-viewer data-src="assets/models/rigging/pumpkin-walk.glb" alt="Textured pumpkin character performing a looping walking animation" camera-controls touch-action="pan-y" loading="lazy" camera-orbit="0deg 80deg 115%" min-camera-orbit="auto 15deg 45%" max-camera-orbit="auto 165deg 250%" shadow-intensity="1" shadow-softness="1" exposure="1" interaction-prompt="none">
+                <div class="model-progress" slot="progress-bar" role="status">Loading animated mesh…</div>
+              </model-viewer><p class="model-error" hidden>Couldn’t load the animated mesh. Reload the page to try again.</p>
+            </div></figure>
+            <figure class="mesh-card"><figcaption>Winged character</figcaption><div class="model-frame">
+              <model-viewer data-src="assets/models/rigging/winged-walk.glb" alt="Textured winged character performing a looping walking animation" camera-controls touch-action="pan-y" loading="lazy" camera-orbit="0deg 80deg 115%" min-camera-orbit="auto 15deg 45%" max-camera-orbit="auto 165deg 250%" shadow-intensity="1" shadow-softness="1" exposure="1" interaction-prompt="none">
+                <div class="model-progress" slot="progress-bar" role="status">Loading animated mesh…</div>
+              </model-viewer><p class="model-error" hidden>Couldn’t load the animated mesh. Reload the page to try again.</p>
+            </div></figure>
+            <figure class="mesh-card"><figcaption>Ornate character</figcaption><div class="model-frame">
+              <model-viewer data-src="assets/models/rigging/jinchai-walk.glb" alt="Textured ornate character performing a looping walking animation" camera-controls touch-action="pan-y" loading="lazy" camera-orbit="0deg 80deg 115%" min-camera-orbit="auto 15deg 45%" max-camera-orbit="auto 165deg 250%" shadow-intensity="1" shadow-softness="1" exposure="1" interaction-prompt="none">
+                <div class="model-progress" slot="progress-bar" role="status">Loading animated mesh…</div>
+              </model-viewer><p class="model-error" hidden>Couldn’t load the animated mesh. Reload the page to try again.</p>
+            </div></figure>
+          </div>
+          <div class="viewer-toolbar"><p>Drag to rotate · Scroll or pinch to zoom</p><div class="rigging-actions"><button type="button" class="rotation-toggle rigging-toggle" aria-pressed="true">Pause walking</button><button type="button" class="reset-view rigging-reset">Reset view</button></div></div>
+          <p class="editing-note">Motion: Mesh2Motion Human Walk (CC0).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="comparisons" aria-labelledby="comparisons-title">
+      <div class="page-wrap">
+        <div class="section-head"><p class="eyebrow">Comparisons</p><h2 id="comparisons-title">Finer details.<br>More faithful assemblies.</h2><p>Comparisons with agentic 3D modeling systems and native part-based generators.</p></div>
+        <div class="comparison-panel" id="panel-agentic" role="region" aria-labelledby="agentic-comparison-title">
+          <h3 class="comparison-category" id="agentic-comparison-title">Agentic Modeling</h3>
+          <p class="comparison-intro">DuetCrafter preserves fine free-form details alongside clean procedural components. Colors distinguish individual parts; white faces with colored wireframes indicate our procedural components.</p>
+          <figure class="figure-card video-card">
+            <div class="comparison-methods" style="--method-count: 4" aria-label="Agentic modeling methods, left to right"><strong>Articraft</strong><strong>Procedura</strong><strong>Astra</strong><strong>Duet<wbr>Crafter</strong></div>
+            <video class="showcase-video" controls muted loop playsinline preload="none" poster="assets/images/agentic-mesh-comparison-poster.jpg" aria-label="Rotating meshes from agentic 3D modeling methods">
+              <source src="assets/videos/agentic-mesh-comparison.mp4" type="video/mp4">
+              Your browser does not support embedded video. <a href="assets/videos/agentic-mesh-comparison.mp4">Download this video.</a>
+            </video>
+            <figcaption><span class="video-hint">Drag the timeline to explore</span></figcaption>
+          </figure>
+        </div>
+        <div class="comparison-panel" id="panel-parts" role="region" aria-labelledby="part-comparison-title">
+          <h3 class="comparison-category" id="part-comparison-title">Part-based Generation</h3>
+          <p class="comparison-intro">DuetCrafter produces finer part decompositions and more detailed individual components from a single reference image.</p>
+          <figure class="figure-card video-card">
+            <div class="comparison-methods" style="--method-count: 6" aria-label="Part-based generation methods, left to right"><strong>Part<wbr>Crafter</strong><strong>Part<wbr>Packer</strong><strong>Omni<wbr>Part</strong><strong>Full<wbr>Part</strong><strong>Flex<wbr>Part</strong><strong>Duet<wbr>Crafter</strong></div>
+            <video class="showcase-video" controls muted loop playsinline preload="none" poster="assets/images/part-mesh-comparison-poster.jpg" aria-label="Rotating meshes from part-based 3D generators">
+              <source src="assets/videos/part-mesh-comparison.mp4" type="video/mp4">
+              Your browser does not support embedded video. <a href="assets/videos/part-mesh-comparison.mp4">Download this video.</a>
+            </video>
+            <figcaption><span class="video-hint">Drag the timeline to explore</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section class="section section-tinted" id="method" aria-labelledby="method-title">
+      <div class="page-wrap">
+        <div class="section-head"><h2 id="method-title">Method</h2><p>Context-aware part generation, geometric assembly tools, and agentic modeling.</p></div>
+        <figure class="figure-card method-diagram">
+          <a href="assets/papers/pipeline.pdf" target="_blank" rel="noopener" aria-label="Open the full-size method diagram"><img src="assets/images/pipeline.png" width="3899" height="2088" loading="lazy" alt="DuetCrafter pipeline: shared multi-view context guides neural generation of head armor and procedural modeling of reins; contact-region alignment and ARAP refine the geometry; an agent coordinates part-by-part assembly."></a>
+          <figcaption><p>Neural generation and procedural modeling create complementary parts, which are assembled and refined through geometry-aware tools and rendered feedback.</p><a href="assets/papers/pipeline.pdf" target="_blank" rel="noopener">View full size</a></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="section citation-section" id="bibtex" aria-labelledby="bibtex-title">
+      <div class="page-wrap narrow">
+        <div class="section-head"><h2 id="bibtex-title">BibTeX</h2></div>
+        <div class="citation-card">
+          <div class="citation-toolbar"><span class="citation-feedback" role="status" aria-live="polite"></span><button type="button" class="copy-bibtex" aria-label="Copy BibTeX">Copy BibTeX</button></div>
+          <pre tabindex="0" aria-label="BibTeX citation"><code id="bibtex-code">@misc{liu2026duetcrafter,
+  title  = {{DuetCrafter}: Agentic Hybrid {3D} Modeling with Geometric Tools for High-Fidelity Mesh Generation},
+  author = {Liu, Jiarui and Li, Weiyu and Chen, Xiao and Zhang, Zihao and Liu, Jiazheng and Tan, Ping},
+  year   = {2026}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="page-wrap"><p><a href="#top" class="footer-brand"><img src="assets/images/duetcrafter-mark.svg?v=4" width="26" height="26" alt="">DuetCrafter</a><span>Agentic Hybrid 3D Modeling</span></p><p class="credit">Page template adapted from <a href="https://mesh-flow.github.io/" target="_blank" rel="noopener">MeshFlow</a>.</p></div></footer>
+
+</body>
+</html>

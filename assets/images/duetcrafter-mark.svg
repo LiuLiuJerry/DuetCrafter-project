@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+  <defs>
+    <linearGradient id="neural" x1="13" y1="17" x2="49" y2="82" gradientUnits="userSpaceOnUse"><stop stop-color="#f3b399"/><stop offset=".52" stop-color="#e88d73"/><stop offset="1" stop-color="#c86455"/></linearGradient>
+    <linearGradient id="procedural" x1="40" y1="12" x2="86" y2="84" gradientUnits="userSpaceOnUse"><stop stop-color="#46bfd0"/><stop offset="1" stop-color="#08758e"/></linearGradient>
+    <clipPath id="mesh"><path d="M40 12H61L85 30V64L61 84H40L45 65H55L67 55V39L55 31H45Z"/></clipPath>
+  </defs>
+  <path d="M40 12H61L85 30V64L61 84H40L45 65H55L67 55V39L55 31H45Z" fill="url(#procedural)" stroke="#08758e" stroke-width="1.3" stroke-linejoin="round"/>
+  <g clip-path="url(#mesh)" stroke="#d2f6f6" stroke-width="1.1" stroke-linejoin="round">
+    <path d="M40 12L55 31L61 12L73 21L67 39L85 30L67 55L85 64L61 84L55 65L40 84M73 21L85 46L67 39M85 46L67 55M61 84L73 74L55 65M40 12L45 31M40 84L45 65M85 64L73 74"/>
+  </g>
+  <path d="M36 12C21 10 12 21 15 34C18 44 19 50 15 61C10 75 21 86 35 84C46 83 50 74 46 64C42 53 42 45 46 35C51 22 47 14 36 12Z" fill="url(#neural)"/>
+  <path d="M27 22C20 30 29 39 28 48C28 58 20 67 26 74" stroke="#ffe4d3" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  <path d="M40 16C44 22 43 28 40 36" stroke="#ffcbb3" stroke-width="1.7" stroke-linecap="round" opacity=".65"/>
+</svg>

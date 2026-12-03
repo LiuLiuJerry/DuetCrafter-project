@@ -1,0 +1,16 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.preview/
+scripts/
+assets/**/*.json
+assets/images/agentic-comparison-poster.jpg
+assets/images/carousel-teaser-poster.jpg
+assets/images/part-comparison-poster.jpg
+assets/images/part-editing-poster.jpg
+assets/images/results-poster.jpg
+assets/papers/duetcrafter.pdf
+assets/videos/agentic-comparison.mp4
+assets/videos/carousel-teaser.mp4
+assets/videos/part-comparison.mp4
+assets/videos/results.mp4
